@@ -1,0 +1,27 @@
+<form [formGroup]="loginForm" (ngSubmit)="login()">
+
+    <h2>Bienvenido</h2>
+
+    <label>Correo electrónico</label>
+    <input
+        type="email"
+        formControlName="correo"
+        placeholder="correo@ejemplo.com">
+
+    <label>Contraseña</label>
+    <input
+        type="password"
+        formControlName="password"
+        placeholder="********">
+
+    <button type="submit">
+        Iniciar Sesión
+    </button>
+
+    <p>
+        ¿No tienes una cuenta?
+        <a href="/register">Regístrate</a>
+
+    </p>
+
+</form>
