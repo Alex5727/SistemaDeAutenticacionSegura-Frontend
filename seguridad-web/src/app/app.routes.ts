@@ -7,19 +7,26 @@ import { RegisterComponent } from './auth/register/register.component';
 export const routes: Routes = [
 
 {
-path: 'dashboard',
-component: DashboardComponent,
-canActivate: [authGuard]
+    path:'login',
+    component:LoginComponent
 },
 
- { path: '', redirectTo: 'login', pathMatch: 'full' },
+{
+    path:'register',
+    component:RegisterComponent
+},
 
- 
-  { path: 'login', component: LoginComponent },
+{
+    path:'dashboard',
+    component:DashboardComponent,
+    canActivate:[authGuard]
+},
 
-{ path: 'register', component: RegisterComponent },
-
-
+{
+    path:'',
+    redirectTo:'login',
+    pathMatch:'full'
+}
 
 ];
 

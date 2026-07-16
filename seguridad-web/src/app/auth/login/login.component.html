@@ -4,15 +4,22 @@
 
     <label>Correo electrónico</label>
     <input
-        type="email"
-        formControlName="correo"
-        placeholder="correo@ejemplo.com">
+    type="email"
+    formControlName="correo"
+    placeholder="correo@ejemplo.com">
 
-    <label>Contraseña</label>
-    <input
-        type="password"
-        formControlName="password"
-        placeholder="********">
+@if (loginForm.get('correo')?.touched && loginForm.get('correo')?.invalid) {
+    <small>Ingrese un correo electrónico válido.</small>
+}
+
+  <input
+    type="password"
+    formControlName="password"
+    placeholder="********">
+
+@if (loginForm.get('password')?.touched && loginForm.get('password')?.invalid) {
+    <small>La contraseña es obligatoria.</small>
+}
 
     <button type="submit">
         Iniciar Sesión

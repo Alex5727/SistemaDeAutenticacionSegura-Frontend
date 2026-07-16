@@ -1,7 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { AuthService } from '../../services/auth.service';
 import { CommonModule } from '@angular/common';
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 
 @Component({
@@ -11,50 +11,41 @@ import { Router } from '@angular/router';
   templateUrl: './login.component.html',
   styleUrl: './login.component.css'
 })
-export class LoginComponent implements OnInit {
 
-  loginForm!: FormGroup;
+export class LoginComponent {
+
+
+  private fb = inject(FormBuilder);
+
+  loginForm = this.fb.group({
+    correo: ['', [Validators.required, Validators.email]],
+    password: ['', Validators.required]
+  });
+
 
   constructor(
-  private fb: FormBuilder,
-  private authService: AuthService,
-  private router: Router
-) {}
-
-  ngOnInit(): void {
-    this.loginForm = this.fb.group({
-      correo: ['', [Validators.required, Validators.email]],
-      password: ['', [Validators.required]]
-    });
-  }
+      private authService: AuthService,
+      private router: Router
+    ) {}
 
   login(): void {
 
-  if (this.loginForm.invalid) {
-    this.loginForm.markAllAsTouched();
-    return;
+    if (this.loginForm.invalid) {
+      this.loginForm.markAllAsTouched();
+      return;
+    }
+
+    const { correo, password } = this.loginForm.value;
+
+    const acceso = this.authService.login(
+      correo!,
+      password!
+    );
+
+    if (acceso) {
+      this.router.navigate(['/dashboard']);
+    } else {
+      alert('Correo o contraseña incorrectos');
+    }
   }
-
-  const { correo, password } = this.loginForm.value;
-
-  const autenticado = this.authService.login(
-    correo!,
-    password!
-  );
-  if (autenticado) {
-
-    alert('Bienvenido');
-
-    this.router.navigate(['/dashboard']);
-
-  } else {
-
-    alert('Correo o contraseña incorrectos');
-
-  }
-}
-
-
-
-
 }

@@ -4,26 +4,37 @@ import { Injectable } from '@angular/core';
   providedIn: 'root'
 })
 export class AuthService {
- login(correo: string, password: string): boolean {
 
-    if (correo === 'admin@test.com' && password === '12345678') {
+          login(correo: string, password: string): boolean {
 
-      const token = 'TOKEN_DE_EJEMPLO';
+        if (correo === 'admin@gmail.com' && password === '12345') {
 
-      localStorage.setItem('token', token);
+          const token = 'TOKEN_DE_EJEMPLO';
 
-      return true;
-    }
+          localStorage.setItem('token', token);
+          localStorage.setItem('correo', correo);
 
-    return false;
+          return true;
+        }
+
+        return false;
+      }
+
+      getCorreo(): string {
+        return localStorage.getItem('correo') || '';
+      }
+
+      logout() {
+        localStorage.removeItem('token');
+        localStorage.removeItem('correo');
+      }
+
+  isAuthenticated():boolean{
+
+    return !!localStorage.getItem("token");
+
   }
 
-  isAuthenticated(): boolean {
-    return !!localStorage.getItem('token');
-  }
 
-  logout(): void {
-    localStorage.removeItem('token');
-  }
 
 }

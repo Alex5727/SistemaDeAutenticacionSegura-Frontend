@@ -10,15 +10,20 @@ import { Router } from '@angular/router';
 })
 export class DashboardComponent {
 
-constructor(
-    private auth: AuthService,
+  correoUsuario = '';
+
+  constructor(
+    private authService: AuthService,
     private router: Router
-  ){}
+  ) {
 
-  logout(){
+    this.correoUsuario = this.authService.getCorreo();
 
-    this.auth.logout();
+  }
 
+  logout(): void {
+
+    this.authService.logout();
     this.router.navigate(['/login']);
 
   }

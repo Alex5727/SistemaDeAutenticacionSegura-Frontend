@@ -24,9 +24,22 @@ export class RegisterComponent implements OnInit {
     });
   }
 
-  registrar() {
-    if (this.registroForm.valid) {
-      console.log(this.registroForm.value);
+  registrar(){
+
+    if(this.registroForm.invalid){
+      return;
     }
+
+    const datos = this.registroForm.value;
+
+    if(datos.password !== datos.confirmarPassword){
+      alert("Las contraseñas no coinciden");
+      return;
+    }
+
+    console.log("Usuario registrado", datos);
+
+    alert("Registro exitoso");
   }
+
 }

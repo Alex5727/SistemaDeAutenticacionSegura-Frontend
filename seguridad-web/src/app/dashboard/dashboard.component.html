@@ -1,6 +1,25 @@
+<div class="dashboard">
 
-<h1>Bienvenido al sistema</h1>
+    <div class="card">
 
-<button (click)="logout()">
-    Cerrar sesión
-</button>
+        <h1>Dashboard </h1>
+
+        <p class="mensaje">
+            Bienvenido al sistema.
+        </p>
+
+        <div class="usuario">
+
+            <h3>Usuario autenticado</h3>
+
+            <p>{{ correoUsuario }}</p>
+
+        </div>
+
+        <button (click)="logout()">
+            Cerrar sesión
+        </button>
+
+    </div>
+
+</div>
