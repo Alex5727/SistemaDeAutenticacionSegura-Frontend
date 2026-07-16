@@ -9,7 +9,7 @@ export class AuthService {
 
         if (correo === 'admin@gmail.com' && password === '12345') {
 
-          const token = 'TOKEN_DE_EJEMPLO';
+          const token = 'UDYahDKKiLAU_0uRqPY5MDEpF0t5dJk2J-GFHrNc_Qk';
 
           localStorage.setItem('token', token);
           localStorage.setItem('correo', correo);
